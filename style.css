@@ -1583,3 +1583,26 @@ html[dir="ltr"] .cross-nav-header { text-align: left; }
 @media (min-width: 769px) {
   .mobile-menu { display: none !important; }
 }
+
+/* ====== HERO FEATURED TRACK DAY (open day 23.12) ====== */
+.hero-featured {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  max-width: 560px;
+  margin: 0 0 2rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(227, 6, 19, 0.6);
+  border-radius: var(--radius);
+  background: rgba(227, 6, 19, 0.12);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+.hero-featured:hover {
+  background: rgba(227, 6, 19, 0.2);
+  box-shadow: 0 12px 40px rgba(227, 6, 19, 0.28);
+}
+.hero-featured-title { font-size: 1.25rem; font-weight: 800; }
+.hero-featured-sub { font-size: 0.95rem; opacity: 0.9; }
