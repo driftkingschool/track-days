@@ -534,6 +534,29 @@ window.closeMobile = function () {
   if (menu) menu.classList.remove('open');
 };
 
+/* ====== PRESELECT A DATE ======
+   Links with data-pick-date, or ?date=YYYY-MM-DD in the page address,
+   choose that date in the form so the customer lands on it ready to register. */
+function pickDate(iso) {
+  const sel = document.querySelector('select[name="eventDate"]');
+  if (!sel || !iso) return false;
+  const opt = Array.from(sel.options).find(o => o.value.split('|')[0] === iso);
+  if (!opt) return false;
+  sel.value = opt.value;
+  sel.dispatchEvent(new Event('change', { bubbles: true }));
+  return true;
+}
+document.querySelectorAll('[data-pick-date]').forEach(a => {
+  a.addEventListener('click', () => pickDate(a.dataset.pickDate));
+});
+(function preselectFromUrl() {
+  const iso = new URLSearchParams(window.location.search).get('date');
+  if (iso && pickDate(iso)) {
+    const f = document.getElementById('form');
+    if (f) setTimeout(() => f.scrollIntoView({ behavior: 'smooth' }), 300);
+  }
+})();
+
 /* ====== INIT ====== */
 applyLanguage(getStoredLang());
 syncConditionalFields();
